@@ -37,17 +37,17 @@ Tools MCP con prefijo `mimir_` (el agente actúa en el pozo de Mímir). Implemen
 3. `mimir_context` devuelve título + snippet (sin `content` completo) y `context_text` legible
 4. `mimir_session_end` cierra la sesión y guarda un resumen (`type=session_summary`, `topic_key=sessions/{id}/summary`)
 
-## Cursor (este repo)
+## Cursor (MCP global)
 
-Config en [`.cursor/mcp.json`](.cursor/mcp.json). **Rutas con espacios** (`proyectos personales`) rompen el spawn de Cursor; usa el launcher sin espacios:
+Config en `~/.cursor/mcp.json` (memoria en `~/.config/mimisbrunnr/mimisbrunnr.db`):
 
 ```bash
-go build -o bin/mimisbrunnr ./cmd/mimisbrunnr
-chmod +x scripts/mimisbrunnr-mcp.sh
-ln -sf "$(pwd)/scripts/mimisbrunnr-mcp.sh" ~/.local/bin/mimisbrunnr-mcp
+go build -o ~/.local/bin/mimisbrunnr ./cmd/mimisbrunnr
 ```
 
-El launcher apunta al repo y deja la DB en `.mimisbrunnr.db` (gitignored). Luego **Settings → MCP** → activa `mimisbrunnr` → recarga → `mimir_ping`.
+**Settings → MCP** → activa `mimisbrunnr` → recarga → `mimir_ping`.
+
+Solo este repo (DB local): usa [`scripts/mimisbrunnr-mcp.sh`](scripts/mimisbrunnr-mcp.sh) y un `.cursor/mcp.json` con el launcher en `~/.local/bin/mimisbrunnr-mcp` (ver script; rutas con espacios requieren launcher).
 
 ## Configuración
 
